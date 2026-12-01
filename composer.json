@@ -38,7 +38,8 @@
     "bin": [
         "bin/serverd",
         "bin/worker",
-        "bin/phpserver-rpc"
+        "bin/phpserver-rpc",
+        "bin/phpserver-init"
     ],
     "extra": {
         "branch-alias": {
