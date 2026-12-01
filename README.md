@@ -30,6 +30,7 @@ This is a clean-room rewrite of the 2016 PHPServer idea: one master, preforked w
 - [Install](#install)
 - [Quick start](#quick-start)
 - [Usage](#usage)
+  - [Create a new service](#create-a-new-service)
   - [A small service](#a-small-service)
 - [Docker](#docker)
 - [Kubernetes](#kubernetes)
@@ -74,7 +75,7 @@ The package name is `atlanticf/phpserver`. PHP is `>=8.3`, with extensions `pcnt
 | `PhpServer\Examples\` | `examples/` | always, so the sample Echo config loads with `--no-dev` |
 | `PhpServer\Tests\` | `tests/` | dev only |
 
-Composer installs three binaries: `vendor/bin/serverd`, `vendor/bin/worker`, and `vendor/bin/phpserver-rpc`.
+Composer installs four binaries: `vendor/bin/serverd`, `vendor/bin/worker`, `vendor/bin/phpserver-rpc`, and `vendor/bin/phpserver-init`.
 
 The git tag `v1.0.0` still names the package `phpserver/phpserver`, so it is not a release of `atlanticf/phpserver`. Do not `composer require` that old name: on Packagist it is a different 2018 project (`bitbucket.org/phpserver/phpserver`). After this change is on `main`, install `dev-main`. That branch is aliased to `1.1.x-dev`.
 
@@ -103,6 +104,24 @@ curl -sS http://127.0.0.1:9000/
 Stop the server with Ctrl-C.
 
 ## Usage
+
+### Create a new service
+
+Scaffold a ready-to-run business RPC service (code, config, tests, multi-stage `Dockerfile`, `compose.yaml`, and Kubernetes manifests) and install dependencies in one command. See [`docs/scaffolding.md`](docs/scaffolding.md).
+
+On a Linux host (PHP >= 8.3 with `pcntl`, `posix`, `sockets` and Composer):
+
+```sh
+php bin/phpserver-init my-service
+```
+
+Or with Docker (no host PHP or Composer required):
+
+```sh
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
+  ghcr.io/atlanticf/phpserver-base:php8.4-dev \
+  phpserver-init my-service
+```
 
 ### A small service
 
@@ -314,6 +333,7 @@ Example manifests, not a Helm chart: [`deploy/k8s/`](deploy/k8s/README.md). Live
 | [`docs/worker-contract.md`](docs/worker-contract.md) | `dealInput` / `dealProcess` |
 | [`docs/operations.md`](docs/operations.md) | Signals, drain, probes |
 | [`docs/debugging.md`](docs/debugging.md) | Short copy-paste sessions |
+| [`docs/scaffolding.md`](docs/scaffolding.md) | One-command project scaffold and Docker design |
 | [`docs/event-loop.md`](docs/event-loop.md) | `SelectLoop` |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | v1 blueprint |
 | [`TODO.md`](TODO.md) | Milestone checklist |

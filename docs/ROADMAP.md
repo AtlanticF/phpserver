@@ -141,10 +141,11 @@ The annotations that have landed follow the source:
 | `Master`, `Ipc`, `Admin` types, `PrometheusText` | `@internal` (signals, the CLI, admin paths, counter names, and metric names are public) |
 | `LimiterInterface`, `Decision`, `TokenBucket` | `@api` |
 | `AgentFailure`, `AgentError`, `BusinessException` | `@api` |
+| `Scaffold` (`Console`, `Generator`, `ProjectConfig`) | `@internal` (`bin/phpserver-init` arguments and exit codes are public) |
 
 1.0.0 is released. Metric names, admin paths, config keys, and CLI arguments are public contracts. Benchmark numbers are not part of the version promise. `SO_REUSEPORT` stays after 1.0.
 
-Sub-namespaces: `Exception`, `Config`, `Log`, `Support`, `Event`, `Protocol`, `Protocol\TextRpc`, `Worker`, `Master`, `Ipc`, `Metrics`, `Admin`, `RateLimit`, `Client`.
+Sub-namespaces: `Exception`, `Config`, `Log`, `Support`, `Event`, `Protocol`, `Protocol\TextRpc`, `Worker`, `Master`, `Ipc`, `Metrics`, `Admin`, `RateLimit`, `Client`, `Scaffold`.
 
 ## Milestones
 
