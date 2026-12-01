@@ -154,12 +154,15 @@ final class Generator
             '{{namespace}}' => $config->namespace,
             '{{namespace_json}}' => str_replace('\\', '\\\\', $config->namespace),
             '{{phpserver_constraint}}' => $config->phpserverConstraint,
-            '{{repositories_section}}' => $this->repositoriesSection($config->phpserverRepository),
+            '{{repositories_section}}' => $this->repositoriesSection(
+                $config->phpserverRepository,
+                $config->phpserverConstraint,
+            ),
             '{{base_image}}' => $config->baseImage,
         ];
     }
 
-    private function repositoriesSection(?string $repository): string
+    private function repositoriesSection(?string $repository, string $constraint): string
     {
         if ($repository === null) {
             return '';
@@ -167,11 +170,15 @@ final class Generator
 
         $resolvedPath = realpath($repository);
         if ($resolvedPath !== false && is_dir($resolvedPath)) {
+            $pathVersion = str_starts_with($constraint, 'dev-') ? $constraint : ProjectConfig::DEFAULT_PHPSERVER_CONSTRAINT;
             $entry = [
                 'type' => 'path',
                 'url' => $resolvedPath,
                 'options' => [
                     'symlink' => false,
+                    'versions' => [
+                        'atlanticf/phpserver' => $pathVersion,
+                    ],
                 ],
             ];
         } else {

@@ -103,6 +103,9 @@ final class GeneratorTest extends TestCase
                 'url' => realpath($repoRoot),
                 'options' => [
                     'symlink' => false,
+                    'versions' => [
+                        'atlanticf/phpserver' => ProjectConfig::DEFAULT_PHPSERVER_CONSTRAINT,
+                    ],
                 ],
             ],
         ], $composer['repositories'] ?? null);
