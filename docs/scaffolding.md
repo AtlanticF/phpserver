@@ -87,7 +87,9 @@ docker compose run --rm app sh -c "composer test && composer analyse && composer
 docker compose --profile prod up --build
 ```
 
-`compose.yaml` runs a single foreground worker (`vendor/bin/worker -c config/server.php App -v`) and uses Compose `develop.watch` (`sync+restart`) so editing files under `src/`, `config/`, or `bootstrap.php` restarts the worker without requiring `ext-inotify`.
+`compose.yaml` runs a single foreground worker (`vendor/bin/worker -c config/server.php App -v`). The project directory is bind-mounted at `/app`, with an anonymous volume keeping the image's `vendor/`. `develop.watch` uses `restart` for `src/`, `config/`, and `bootstrap.php`. `sync` is not used there: Compose does not monitor a watch path that a bind mount already covers. `restart` reloads the worker after the host file changes. `composer.lock` still uses `rebuild`. No `ext-inotify` is required.
+
+`bootstrap.php` calls `HandlerDiscovery::register()` on `src/Handler`. A public method `(?array $params, string $traceId)` on `PingHandler` is registered as `Ping.say`. A `Handler` or `Api` suffix is removed from the class name. The process scans again each time it starts, including after `docker compose watch` restarts it.
 
 On a Linux host:
 

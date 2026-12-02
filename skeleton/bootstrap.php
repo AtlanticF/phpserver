@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
+use PhpServer\Worker\HandlerDiscovery;
 use {{namespace}}\AppWorker;
-use {{namespace}}\Handler\PingHandler;
 
-$ping = new PingHandler();
-
-return static function (AppWorker $worker) use ($ping): void {
-    $worker->on('Ping.say', $ping->say(...));
+return static function (AppWorker $worker): void {
+    HandlerDiscovery::register($worker, __DIR__ . '/src/Handler', '{{namespace}}\\Handler');
 };

@@ -124,6 +124,8 @@ docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
 
 一个 RPC 接口就是一个方法名加一个闭包。子类继承 `RpcWorker`，这样业务类可以是 `final`。业务方法写在普通类上，在 bootstrap 里登记。不要重写 `dealInput` 或 `dealProcess`。
 
+`phpserver-init` 生成的项目会自己扫描。`bootstrap.php` 对 `src/Handler` 调用 `HandlerDiscovery`。新增 `src/Handler/OrderApi.php`，写上 `public function get(?array $params, string $traceId)`，方法名就是 `Order.get`。类名以 `Handler` 结尾时同样去掉这个后缀。重启 worker 后新文件生效。
+
 `AppWorker.php`：
 
 ```php
