@@ -30,6 +30,7 @@
 - [安装](#安装)
 - [快速开始](#快速开始)
 - [用法](#用法)
+  - [新建业务服务（脚手架）](#新建业务服务脚手架)
   - [一个小服务](#一个小服务)
 - [Docker](#docker)
 - [Kubernetes](#kubernetes)
@@ -72,7 +73,7 @@
 | `PhpServer\Examples\` | `examples/` | 始终，这样示例 Echo 配置在 `--no-dev` 下也能加载 |
 | `PhpServer\Tests\` | `tests/` | 仅开发 |
 
-Composer 会装三个命令：`vendor/bin/serverd`、`vendor/bin/worker`、`vendor/bin/phpserver-rpc`。
+Composer 会装四个命令：`vendor/bin/serverd`、`vendor/bin/worker`、`vendor/bin/phpserver-rpc`、`vendor/bin/phpserver-init`。
 
 git 标签 `v1.0.0` 里的包名仍是 `phpserver/phpserver`，所以它不是 `atlanticf/phpserver` 的发行版。不要 `composer require` 那个旧名字：Packagist 上它是 2018 年的另一个项目（`bitbucket.org/phpserver/phpserver`）。这次改动进 `main` 之后，安装 `dev-main`。这条分支的别名是 `1.1.x-dev`。
 
@@ -101,6 +102,24 @@ curl -sS http://127.0.0.1:9000/
 Ctrl-C 停掉服务。
 
 ## 用法
+
+### 新建业务服务（脚手架）
+
+一条命令生成可运行的业务 RPC 服务（包含源码、配置、测试、多阶段 `Dockerfile`、`compose.yaml`、K8s 清单）并自动安装依赖。详细设计见 [`docs/scaffolding.md`](docs/scaffolding.md)。
+
+Linux 宿主机（已装 PHP >= 8.3 + `pcntl`/`posix`/`sockets` + Composer）：
+
+```sh
+php bin/phpserver-init my-service
+```
+
+或使用 Docker（宿主机无需安装 PHP / Composer）：
+
+```sh
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
+  ghcr.io/atlanticf/phpserver-base:php8.4-dev \
+  phpserver-init my-service
+```
 
 ### 一个小服务
 
@@ -314,6 +333,7 @@ docker buildx build --platform linux/amd64,linux/arm64 --target runtime -t phpse
 | [`docs/worker-contract.md`](docs/worker-contract.md) | `dealInput` / `dealProcess` |
 | [`docs/operations.md`](docs/operations.md) | 信号、排空、探针 |
 | [`docs/debugging.md`](docs/debugging.md) | 可复制的短会话 |
+| [`docs/scaffolding.md`](docs/scaffolding.md) | 一键项目脚手架与 Docker 设计 |
 | [`docs/event-loop.md`](docs/event-loop.md) | `SelectLoop` |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | v1 蓝图 |
 | [`TODO.md`](TODO.md) | 里程碑清单 |

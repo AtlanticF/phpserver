@@ -1,0 +1,8 @@
+/vendor/
+/var/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/.idea/
+/.vscode/
+*.swp
+.DS_Store

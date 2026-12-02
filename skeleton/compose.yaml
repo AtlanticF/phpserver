@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    command: ["php", "vendor/bin/worker", "-c", "config/server.php", "App", "-v"]
+    environment:
+      PHPSERVER_LISTEN: "0.0.0.0:9000"
+    ports:
+      - "9000:9000"
+    volumes:
+      - .:/app
+      # Keep the Linux vendor installed inside the image when mounting the workspace.
+      - /app/vendor
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./src
+          target: /app/src
+        - action: sync+restart
+          path: ./config
+          target: /app/config
+        - action: sync+restart
+          path: ./bootstrap.php
+          target: /app/bootstrap.php
+        - action: rebuild
+          path: ./composer.lock
+
+  runtime:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "9000:9000"
+      - "9100:9100"

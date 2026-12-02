@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    phpVersion: 80300
+    paths:
+        - src
+        - tests
+        - config
+        - bootstrap.php
+    tmpDir: var/phpstan
+    checkUninitializedProperties: true

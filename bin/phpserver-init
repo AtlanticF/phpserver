@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use PhpServer\Scaffold\Console;
+
+$autoload = null;
+$candidates = [];
+if (isset($GLOBALS['_composer_autoload_path']) && is_string($GLOBALS['_composer_autoload_path'])) {
+    $candidates[] = $GLOBALS['_composer_autoload_path'];
+}
+$candidates[] = dirname(__DIR__, 3) . '/autoload.php';
+$candidates[] = dirname(__DIR__) . '/vendor/autoload.php';
+foreach ($candidates as $candidate) {
+    if (is_file($candidate)) {
+        $autoload = $candidate;
+        break;
+    }
+}
+if ($autoload === null) {
+    fwrite(STDERR, "phpserver-init: run composer install first\n");
+    exit(1);
+}
+
+require $autoload;
+
+/** @var list<string> $argv */
+exit((new Console())->run($argv));

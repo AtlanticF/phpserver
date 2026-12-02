@@ -3,6 +3,7 @@
 bin/serverd text eol=lf
 bin/worker text eol=lf
 bin/phpserver-rpc text eol=lf
+bin/phpserver-init text eol=lf
 
 # Dist zips (Composer, Packagist) omit repo tooling. The lock file stays in git for CI.
 /.github export-ignore
@@ -12,6 +13,7 @@ bin/phpserver-rpc text eol=lf
 /benchmarks export-ignore
 /compose.yaml export-ignore
 /composer.lock export-ignore
+/docker export-ignore
 /phpstan.neon export-ignore
 /phpunit.xml.dist export-ignore
 /tests export-ignore

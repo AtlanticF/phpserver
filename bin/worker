@@ -6,10 +6,13 @@ declare(strict_types=1);
 use PhpServer\Worker\Console;
 
 $autoload = null;
-foreach ([
-    dirname(__DIR__) . '/vendor/autoload.php',
-    dirname(__DIR__, 3) . '/autoload.php',
-] as $candidate) {
+$candidates = [];
+if (isset($GLOBALS['_composer_autoload_path']) && is_string($GLOBALS['_composer_autoload_path'])) {
+    $candidates[] = $GLOBALS['_composer_autoload_path'];
+}
+$candidates[] = dirname(__DIR__, 3) . '/autoload.php';
+$candidates[] = dirname(__DIR__) . '/vendor/autoload.php';
+foreach ($candidates as $candidate) {
     if (is_file($candidate)) {
         $autoload = $candidate;
         break;
