@@ -1,6 +1,6 @@
 # Roadmap
 
-The v1 blueprint. The repository is at **1.0.0**: config, logging, clock, exceptions, `SelectLoop`, text-rpc/1, the blocking client, the foreground worker, the prefork master, admin probes and metrics, the runtime image, and the Kubernetes example are all in the tree. The task list is [TODO.md](../TODO.md).
+The v1 blueprint. The repository is at **1.1.0**: config, logging, clock, exceptions, `SelectLoop`, text-rpc/1, the blocking client, the foreground worker, the prefork master, admin probes and metrics, the runtime image, and the Kubernetes example are all in the tree. The task list is [TODO.md](../TODO.md).
 
 This document describes the runtime to build. It does not describe the old server's source. The old project leaves three ideas: a master that preforks workers, a `stream_select` loop, and two business hooks (`dealInput` / `dealProcess`).
 

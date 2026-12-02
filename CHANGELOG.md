@@ -6,12 +6,21 @@
 
 ### 库
 
-- 包名是 `atlanticf/phpserver`。安装说明写明 PSR-4、三个 bin，以及 PHP `>=8.3`。发行包用 `.gitattributes` 的 `export-ignore` 去掉测试和 CI。`dev-main` 的分支别名是 `1.1.x-dev`。`composer.json` 不写 `version`。已有的 `v1.0.0` 标签仍是旧包名。
+### text-rpc 协议
+
+## 1.1.0
+
+### 库
+
+- 包名是 `atlanticf/phpserver`。`v1.1.0` 是这个包名的第一个 git 标签。`v1.0.0` 仍是旧包名 `phpserver/phpserver`，不要用它安装本库。`composer.json` 不写 `version`，`dev-main` 的分支别名仍是 `1.1.x-dev`。发行包用 `.gitattributes` 的 `export-ignore` 去掉测试和 CI。
+- 四个命令：`serverd`、`worker`、`phpserver-rpc`、`phpserver-init`。`phpserver-init` 一条命令生成业务服务并执行 `composer install`。模板在 `skeleton/`，同一套配置可在 Linux 宿主机或 Docker 里运行。共享基础镜像见 `docker/base.Dockerfile`。
+- `bin/serverd`、`bin/worker`、`bin/phpserver-rpc` 优先加载使用方项目的 Composer autoload，这样本地 path 仓库里的业务类能被加载。
 - Handler 可以抛 `AgentFailure`（现成的是 `BusinessException`）。worker 把它编成业务 `ERR`，`data` 里是 `reason`、`domain`、`retryable`，以及可选的 `param` 和 `hint`。其它异常仍是 `-32603`。
+- `Server::VERSION` 为 `1.1.0`。
 
 ### text-rpc 协议
 
-- 业务错误（`code >= 1`）的 `data` 对象约定见 `docs/protocol-text-rpc.md` §6.1。线协议版本仍是 `text-rpc/1`。
+- 无变更。业务错误（`code >= 1`）的 `data` 对象约定仍见 `docs/protocol-text-rpc.md` §6.1。线协议版本仍是 `text-rpc/1`。
 
 ## 1.0.0
 

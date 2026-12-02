@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/AtlanticF/phpserver/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/AtlanticF/phpserver/ci.yml?branch=main&amp;label=CI" /></a>
-  <a href="CHANGELOG.md"><img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue" /></a>
+  <a href="CHANGELOG.md"><img alt="version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-blue" /></a>
   <a href="docs/protocol-text-rpc.md"><img alt="text-rpc/1" src="https://img.shields.io/badge/text--rpc-1-0f766e" /></a>
   <img alt="PHP &gt;= 8.3" src="https://img.shields.io/badge/php-%3E%3D8.3-777BB4?logo=php&amp;logoColor=white" />
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/AtlanticF/phpserver" /></a>
@@ -18,7 +18,7 @@
 
 # phpserver
 
-Slight prefork text RPC server for Linux and Kubernetes. Library **1.0.0**. Wire protocol **text-rpc/1**. The two versions are recorded separately and are not tied together.
+Slight prefork text RPC server for Linux and Kubernetes. Library **1.1.0**. Wire protocol **text-rpc/1**. The two versions are recorded separately and are not tied together.
 
 This is a clean-room rewrite of the 2016 PHPServer idea: one master, preforked workers, a `select` loop, and two business hooks. It does not carry the old protocol, the old brand, or any runtime Composer package.
 
@@ -77,14 +77,13 @@ The package name is `atlanticf/phpserver`. PHP is `>=8.3`, with extensions `pcnt
 
 Composer installs four binaries: `vendor/bin/serverd`, `vendor/bin/worker`, `vendor/bin/phpserver-rpc`, and `vendor/bin/phpserver-init`.
 
-The git tag `v1.0.0` still names the package `phpserver/phpserver`, so it is not a release of `atlanticf/phpserver`. Do not `composer require` that old name: on Packagist it is a different 2018 project (`bitbucket.org/phpserver/phpserver`). After this change is on `main`, install `dev-main`. That branch is aliased to `1.1.x-dev`.
+`v1.1.0` is the first git tag whose `composer.json` names this package `atlanticf/phpserver`. The older tag `v1.0.0` still names the package `phpserver/phpserver`, so it is not a release of this library. Do not `composer require` that old name: on Packagist it is a different 2018 project (`bitbucket.org/phpserver/phpserver`).
 
 ```sh
-composer config repositories.atlanticf-phpserver '{"type":"vcs","url":"https://github.com/AtlanticF/phpserver"}'
-composer require atlanticf/phpserver:dev-main
+composer require atlanticf/phpserver:^1.1
 ```
 
-There is no `version` field in `composer.json`. Composer reads the version from the git tag. A `^1.0` constraint starts matching only after a tag whose `composer.json` uses this package name.
+There is no `version` field in `composer.json`. Composer reads the version from the git tag. `dev-main` stays aliased to `1.1.x-dev`.
 
 ## Quick start
 

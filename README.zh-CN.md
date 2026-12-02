@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/AtlanticF/phpserver/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/AtlanticF/phpserver/ci.yml?branch=main&amp;label=CI" /></a>
-  <a href="CHANGELOG.md"><img alt="版本 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue" /></a>
+  <a href="CHANGELOG.md"><img alt="版本 1.1.0" src="https://img.shields.io/badge/version-1.1.0-blue" /></a>
   <a href="docs/protocol-text-rpc.md"><img alt="text-rpc/1" src="https://img.shields.io/badge/text--rpc-1-0f766e" /></a>
   <img alt="PHP &gt;= 8.3" src="https://img.shields.io/badge/php-%3E%3D8.3-777BB4?logo=php&amp;logoColor=white" />
   <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/github/license/AtlanticF/phpserver" /></a>
@@ -18,7 +18,7 @@
 
 # phpserver
 
-面向 Linux 和 Kubernetes 的轻量 prefork text RPC 服务器。库版本 **1.0.0**。线协议 **text-rpc/1**。两个版本分开记，不绑在一起。
+面向 Linux 和 Kubernetes 的轻量 prefork text RPC 服务器。库版本 **1.1.0**。线协议 **text-rpc/1**。两个版本分开记，不绑在一起。
 
 这是 2016 年 PHPServer 的净室重写：一个 master、预派生的 worker、`select` 循环、两个业务钩子。不携带旧协议、旧品牌，也没有运行时 Composer 包。
 
@@ -75,14 +75,13 @@
 
 Composer 会装四个命令：`vendor/bin/serverd`、`vendor/bin/worker`、`vendor/bin/phpserver-rpc`、`vendor/bin/phpserver-init`。
 
-git 标签 `v1.0.0` 里的包名仍是 `phpserver/phpserver`，所以它不是 `atlanticf/phpserver` 的发行版。不要 `composer require` 那个旧名字：Packagist 上它是 2018 年的另一个项目（`bitbucket.org/phpserver/phpserver`）。这次改动进 `main` 之后，安装 `dev-main`。这条分支的别名是 `1.1.x-dev`。
+`v1.1.0` 是 `composer.json` 使用包名 `atlanticf/phpserver` 的第一个 git 标签。更早的 `v1.0.0` 仍是旧包名 `phpserver/phpserver`，不是这个库的发行版。不要 `composer require` 那个旧名字：Packagist 上它是 2018 年的另一个项目（`bitbucket.org/phpserver/phpserver`）。
 
 ```sh
-composer config repositories.atlanticf-phpserver '{"type":"vcs","url":"https://github.com/AtlanticF/phpserver"}'
-composer require atlanticf/phpserver:dev-main
+composer require atlanticf/phpserver:^1.1
 ```
 
-`composer.json` 里没有 `version` 字段。版本只从 git 标签读。`^1.0` 要等一个 `composer.json` 使用这个包名的新标签才会匹配。
+`composer.json` 里没有 `version` 字段。版本只从 git 标签读。`dev-main` 的分支别名仍是 `1.1.x-dev`。
 
 ## 快速开始
 
