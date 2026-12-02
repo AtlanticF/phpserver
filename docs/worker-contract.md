@@ -42,7 +42,9 @@ An exception from a hook does not exit the process. The worker logs an error, cl
 
 ## text-rpc/1
 
-`PhpServer\Worker\RpcWorker` is abstract. The application writes a concrete subclass so that subclass can be `final`. Register methods with `on(method, closure)`, usually from the config's `bootstrap` closure. The closure is `(?array $params, string $traceId)`.
+`PhpServer\Worker\RpcWorker` is abstract. The application writes a concrete subclass so that subclass can be `final`. Register one method with `on(method, closure)`, usually from the config's `bootstrap` closure. The closure is `(?array $params, string $traceId)`.
+
+`PhpServer\Worker\HandlerDiscovery::register($worker, $directory, $namespace)` scans that directory instead of one `on()` per method. A public method declared on the class with signature `(?array $params, string $traceId)` is registered. `OrderApi::get` becomes `Order.get`, and `PingHandler::say` becomes `Ping.say`. A class that is abstract, not constructable with zero arguments, or whose file does not match the PSR-4 class name is not registered (a required constructor or a duplicate method name fails the process at startup). The scan runs when the worker process starts.
 
 - `PING` answers `PONG` and does not call a handler.
 - A request with no trace-id gets `r-` plus 16 hex digits, copied onto `RES` and `ERR`.

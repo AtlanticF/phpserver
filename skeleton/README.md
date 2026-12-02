@@ -18,6 +18,10 @@ Call the sample method from another terminal:
 php vendor/bin/phpserver-rpc 127.0.0.1:9000 Ping.say '{"message":"hello"}' -v
 ```
 
+Add a method by creating a class under `src/Handler`. `PingHandler::say(?array $params, string $traceId)` is exposed as `Ping.say`. A class ending in `Api` drops that suffix the same way (`OrderApi::get` is `Order.get`). The method must take `(?array $params, string $traceId)` and the class must have no required constructor arguments. Other public methods are ignored. `bootstrap.php` scans this directory when the process starts, so a new file is picked up on the next start.
+
+`docker compose watch` restarts the worker when `src/`, `config/`, or `bootstrap.php` changes. The project directory is bind-mounted, so the new file is already in the container before the restart.
+
 Run checks:
 
 ```sh

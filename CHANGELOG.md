@@ -6,6 +6,9 @@
 
 ### 库
 
+- `HandlerDiscovery` 扫描目录，把 `(?array $params, string $traceId)` 的公开方法注册成 RPC。`PingHandler::say` 是 `Ping.say`，`OrderApi::get` 是 `Order.get`。脚手架的 `bootstrap.php` 扫描 `src/Handler`。
+- 脚手架的 `compose.yaml` 对 `src/`、`config/`、`bootstrap.php` 使用 `restart`。项目目录已经 bind mount，`sync` 不会监听这些路径。
+
 ### text-rpc 协议
 
 ## 1.1.0

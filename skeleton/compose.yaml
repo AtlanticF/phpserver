@@ -13,16 +13,16 @@ services:
       # Keep the Linux vendor installed inside the image when mounting the workspace.
       - /app/vendor
     develop:
+      # The project tree is already bind-mounted onto /app. sync is not watched
+      # for a path that a bind mount also covers. restart reloads the worker
+      # after the host file changes.
       watch:
-        - action: sync+restart
+        - action: restart
           path: ./src
-          target: /app/src
-        - action: sync+restart
+        - action: restart
           path: ./config
-          target: /app/config
-        - action: sync+restart
+        - action: restart
           path: ./bootstrap.php
-          target: /app/bootstrap.php
         - action: rebuild
           path: ./composer.lock
 

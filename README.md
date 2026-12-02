@@ -126,6 +126,8 @@ docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
 
 An RPC method is a string name plus a closure. Subclass `RpcWorker` so the class can be `final`, put the business method on a normal class, and register it from the bootstrap file. Do not override `dealInput` or `dealProcess`.
 
+The project created by `phpserver-init` does this scan for you. `bootstrap.php` calls `HandlerDiscovery` on `src/Handler`. Add `src/Handler/OrderApi.php` with `public function get(?array $params, string $traceId)` and the method name is `Order.get`. A class whose name ends in `Handler` drops that suffix the same way. Restart the worker to pick up the new file.
+
 `AppWorker.php`:
 
 ```php

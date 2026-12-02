@@ -134,7 +134,7 @@ The annotations that have landed follow the source:
 | `FrameDecoder`, `FrameEncoder`, `JsonCodec`, frame types | `@internal` |
 | `Client`, `Response`, `RpcError`, `NetworkException` | `@api` |
 | `Console` (client) | `@internal` (the CLI arguments and exit codes are public) |
-| `WorkerInterface`, `AbstractWorker`, `RpcWorker`, `Input`, `Output`, `InputState` | `@api` |
+| `WorkerInterface`, `AbstractWorker`, `RpcWorker`, `HandlerDiscovery`, `Input`, `Output`, `InputState` | `@api` |
 | `Connection`, worker `Console` | `@internal` (`bin/worker` arguments and exit codes are public) |
 | `Counters`, `MasterCounters` | `@internal` (counter names are public, not the render format) |
 | `Server` | `@api` |
